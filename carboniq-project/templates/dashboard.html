@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — CarbonIQ</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="bg-mesh"></div>
+  {% include '_nav.html' %}
+
+  <div class="dashboard-page">
+    <div class="dash-header reveal">
+      <h1>Your <span class="gradient-text">Impact Dashboard</span></h1>
+      <a href="/coach" class="btn btn-primary">🤖 Talk to Coach</a>
+    </div>
+
+    <div class="dash-grid">
+      <div class="dash-card reveal">
+        <div class="dash-card-header">
+          <span>Total CO₂ Saved</span>
+          <div class="dash-card-icon" style="background:rgba(0,208,132,0.15);">🌱</div>
+        </div>
+        <div class="dash-card-value" style="color:var(--accent-green);">847.5 kg</div>
+        <div class="dash-card-change up">↑ 12% from last month</div>
+      </div>
+      <div class="dash-card reveal reveal-delay-1">
+        <div class="dash-card-header">
+          <span>Money Saved</span>
+          <div class="dash-card-icon" style="background:rgba(0,168,255,0.15);">💰</div>
+        </div>
+        <div class="dash-card-value" style="color:var(--accent-blue);">₹12,450</div>
+        <div class="dash-card-change up">↑ 8% from last month</div>
+      </div>
+      <div class="dash-card reveal reveal-delay-2">
+        <div class="dash-card-header">
+          <span>Current Streak</span>
+          <div class="dash-card-icon" style="background:rgba(249,115,22,0.15);">🔥</div>
+        </div>
+        <div class="dash-card-value" style="color:var(--accent-orange);">32 Days</div>
+        <div class="dash-card-change up">↑ Personal best!</div>
+      </div>
+      <div class="dash-card reveal reveal-delay-3">
+        <div class="dash-card-header">
+          <span>Badges Earned</span>
+          <div class="dash-card-icon" style="background:rgba(168,85,247,0.15);">🏅</div>
+        </div>
+        <div class="dash-card-value" style="color:var(--accent-purple);">7 / 9</div>
+        <div class="dash-card-change up">↑ 2 new this month</div>
+      </div>
+    </div>
+
+    <!-- Activity Chart Placeholder -->
+    <div class="dash-card reveal" style="margin-bottom:2rem;">
+      <div class="dash-card-header">
+        <span>Weekly Activity</span>
+        <div class="dash-card-icon" style="background:rgba(6,182,212,0.15);">📈</div>
+      </div>
+      <div style="display:flex;align-items:flex-end;gap:1rem;height:200px;padding:1rem 0;">
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:0.5rem;">
+          <div style="width:100%;background:linear-gradient(to top,var(--accent-green),var(--accent-blue));border-radius:8px 8px 0 0;height:60%;"></div>
+          <span style="font-size:0.75rem;color:var(--text-muted);">Mon</span>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:0.5rem;">
+          <div style="width:100%;background:linear-gradient(to top,var(--accent-green),var(--accent-blue));border-radius:8px 8px 0 0;height:80%;"></div>
+          <span style="font-size:0.75rem;color:var(--text-muted);">Tue</span>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:0.5rem;">
+          <div style="width:100%;background:linear-gradient(to top,var(--accent-green),var(--accent-blue));border-radius:8px 8px 0 0;height:45%;"></div>
+          <span style="font-size:0.75rem;color:var(--text-muted);">Wed</span>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:0.5rem;">
+          <div style="width:100%;background:linear-gradient(to top,var(--accent-green),var(--accent-blue));border-radius:8px 8px 0 0;height:90%;"></div>
+          <span style="font-size:0.75rem;color:var(--text-muted);">Thu</span>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:0.5rem;">
+          <div style="width:100%;background:linear-gradient(to top,var(--accent-green),var(--accent-blue));border-radius:8px 8px 0 0;height:70%;"></div>
+          <span style="font-size:0.75rem;color:var(--text-muted);">Fri</span>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:0.5rem;">
+          <div style="width:100%;background:linear-gradient(to top,var(--accent-green),var(--accent-blue));border-radius:8px 8px 0 0;height:55%;"></div>
+          <span style="font-size:0.75rem;color:var(--text-muted);">Sat</span>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:0.5rem;">
+          <div style="width:100%;background:linear-gradient(to top,var(--accent-green),var(--accent-blue));border-radius:8px 8px 0 0;height:40%;"></div>
+          <span style="font-size:0.75rem;color:var(--text-muted);">Sun</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Badges Section -->
+    <div class="section-header reveal" style="margin-bottom:2rem;">
+      <h2>Your <span class="gradient-text">Badges</span></h2>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:3rem;">
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;display:flex;align-items:center;gap:1rem;min-width:220px;">
+        <div style="width:48px;height:48px;border-radius:12px;background:rgba(245,158,11,0.15);display:flex;align-items:center;justify-content:center;font-size:1.5rem;">☀️</div>
+        <div>
+          <div style="font-weight:600;font-size:0.9rem;">Solar Champion</div>
+          <div style="font-size:0.75rem;color:var(--text-muted);">Installed solar panels</div>
+        </div>
+      </div>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;display:flex;align-items:center;gap:1rem;min-width:220px;">
+        <div style="width:48px;height:48px;border-radius:12px;background:rgba(16,185,129,0.15);display:flex;align-items:center;justify-content:center;font-size:1.5rem;">♻️</div>
+        <div>
+          <div style="font-weight:600;font-size:0.9rem;">Zero Waste</div>
+          <div style="font-size:0.75rem;color:var(--text-muted);">90%+ waste segregation</div>
+        </div>
+      </div>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;display:flex;align-items:center;gap:1rem;min-width:220px;">
+        <div style="width:48px;height:48px;border-radius:12px;background:rgba(59,130,246,0.15);display:flex;align-items:center;justify-content:center;font-size:1.5rem;">🚇</div>
+        <div>
+          <div style="font-weight:600;font-size:0.9rem;">Metro Master</div>
+          <div style="font-size:0.75rem;color:var(--text-muted);">Public transport 50+ days</div>
+        </div>
+      </div>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;display:flex;align-items:center;gap:1rem;min-width:220px;">
+        <div style="width:48px;height:48px;border-radius:12px;background:rgba(34,197,94,0.15);display:flex;align-items:center;justify-content:center;font-size:1.5rem;">🌳</div>
+        <div>
+          <div style="font-weight:600;font-size:0.9rem;">Tree Planter</div>
+          <div style="font-size:0.75rem;color:var(--text-muted);">Planted 10+ trees</div>
+        </div>
+      </div>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;display:flex;align-items:center;gap:1rem;min-width:220px;">
+        <div style="width:48px;height:48px;border-radius:12px;background:rgba(139,92,246,0.15);display:flex;align-items:center;justify-content:center;font-size:1.5rem;">🚴</div>
+        <div>
+          <div style="font-weight:600;font-size:0.9rem;">Cyclist</div>
+          <div style="font-size:0.75rem;color:var(--text-muted);">Cycled 500+ km total</div>
+        </div>
+      </div>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;display:flex;align-items:center;gap:1rem;min-width:220px;">
+        <div style="width:48px;height:48px;border-radius:12px;background:rgba(161,98,7,0.15);display:flex;align-items:center;justify-content:center;font-size:1.5rem;">🍂</div>
+        <div>
+          <div style="font-weight:600;font-size:0.9rem;">Compost King</div>
+          <div style="font-size:0.75rem;color:var(--text-muted);">Composted 100+ kg waste</div>
+        </div>
+      </div>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;display:flex;align-items:center;gap:1rem;min-width:220px;opacity:0.4;">
+        <div style="width:48px;height:48px;border-radius:12px;background:rgba(6,182,212,0.15);display:flex;align-items:center;justify-content:center;font-size:1.5rem;">⚡</div>
+        <div>
+          <div style="font-weight:600;font-size:0.9rem;">EV Pioneer</div>
+          <div style="font-size:0.75rem;color:var(--text-muted);">Switched to electric vehicle</div>
+        </div>
+      </div>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;display:flex;align-items:center;gap:1rem;min-width:220px;opacity:0.4;">
+        <div style="width:48px;height:48px;border-radius:12px;background:rgba(14,165,233,0.15);display:flex;align-items:center;justify-content:center;font-size:1.5rem;">💧</div>
+        <div>
+          <div style="font-weight:600;font-size:0.9rem;">Water Saver</div>
+          <div style="font-size:0.75rem;color:var(--text-muted);">Saved 10,000+ liters</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% include '_footer.html' %}
+  <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leaderboard — CarbonIQ</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="bg-mesh"></div>
+  {% include '_nav.html' %}
+
+  <div class="dashboard-page">
+    <div class="section-header reveal">
+      <div class="section-tag">🏆 Community Rankings</div>
+      <h2>Sustainability <span class="gradient-text">Leaderboard</span></h2>
+      <p>Top eco-warriors making a real difference. Compete, earn badges, and inspire others.</p>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="lb-table reveal">
+      <div class="lb-row header">
+        <div>Rank</div>
+        <div>User</div>
+        <div>Points</div>
+        <div>Streak</div>
+        <div>CO₂ Saved</div>
+        <div>Badges</div>
+      </div>
+      {% for user in leaderboard %}
+      <div class="lb-row">
+        <div class="lb-rank {% if user.rank == 1 %}gold{% elif user.rank == 2 %}silver{% elif user.rank == 3 %}bronze{% endif %}">
+          {% if user.rank == 1 %}🥇{% elif user.rank == 2 %}🥈{% elif user.rank == 3 %}🥉{% else %}#{{ user.rank }}{% endif %}
+        </div>
+        <div class="lb-user">
+          <div class="lb-avatar">{{ user.name[:2] }}</div>
+          <div>
+            <div class="lb-name">{{ user.name }}</div>
+            <div class="lb-location">{{ user.location }}</div>
+          </div>
+        </div>
+        <div class="lb-points">{{ user.points }}</div>
+        <div class="lb-streak">🔥 {{ user.streak }}d</div>
+        <div class="lb-saved" style="font-size:0.85rem;color:var(--text-secondary);">{{ user.saved }}</div>
+        <div class="lb-badges">
+          {% for badge in user.badges %}
+          <div class="lb-badge" style="background:{{ badges[badge].color }}20;border:1px solid {{ badges[badge].color }}40;" title="{{ badges[badge].desc }}">
+            {{ badges[badge].icon }}
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  {% include '_footer.html' %}
+  <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+</body>
+</html>

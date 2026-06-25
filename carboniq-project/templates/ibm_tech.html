@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IBM Technology — CarbonIQ</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="bg-mesh"></div>
+  {% include '_nav.html' %}
+
+  <div class="dashboard-page">
+    <div class="section-header reveal">
+      <div class="section-tag">🔷 IBM SkillsBuild</div>
+      <h2>Powered by <span class="gradient-text">IBM Technology</span></h2>
+      <p>CarbonIQ integrates IBM-inspired AI workflows, RAG pipelines, and responsible AI principles learned through the 1M1B - IBM SkillsBuild AI for Sustainability Virtual Internship.</p>
+      <div class="section-line"></div>
+    </div>
+
+    <!-- IBM Tech Stack -->
+    <div class="features-grid" style="margin-bottom:4rem;">
+      <div class="feature-card reveal">
+        <div class="feature-icon" style="background:rgba(0,98,255,0.15);border-color:rgba(0,98,255,0.3);">🔷</div>
+        <h3>IBM Granite Model</h3>
+        <p>Our AI engine is inspired by IBM Granite-3-8B-Instruct architecture. Uses advanced NLP for domain detection, entity extraction, and contextual response generation across 12 sustainability domains.</p>
+        <div style="margin-top:1rem;font-size:0.75rem;color:var(--text-muted);">Model: ibm/granite-3-8b-instruct</div>
+      </div>
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon" style="background:rgba(0,168,255,0.15);border-color:rgba(0,168,255,0.3);">📚</div>
+        <h3>RAG Pipeline</h3>
+        <p>Retrieval-Augmented Generation system queries IBM SkillsBuild knowledge base for real-time policy data, SDG alignment, and verified sustainability metrics before generating responses.</p>
+        <div style="margin-top:1rem;font-size:0.75rem;color:var(--text-muted);">Knowledge Base: 5 verified documents</div>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon" style="background:rgba(0,208,132,0.15);border-color:rgba(0,208,132,0.3);">🛡️</div>
+        <h3>Responsible AI</h3>
+        <p>Fairness, transparency, and ethics built into every response. No bias in recommendations. All data sources cited. Privacy-first design with no personal data collection.</p>
+        <div style="margin-top:1rem;font-size:0.75rem;color:var(--text-muted);">Principles: Fairness | Transparency | Ethics | Privacy</div>
+      </div>
+    </div>
+
+    <!-- RAG Knowledge Base -->
+    <div class="section-header reveal">
+      <div class="section-tag">📚 IBM SkillsBuild Knowledge Base</div>
+      <h2>RAG <span class="gradient-text">Document Store</span></h2>
+      <p>Verified sustainability data sourced from IBM SkillsBuild learning modules and official Indian government reports.</p>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="research-grid">
+      {% for key, doc in rag_knowledge.items() %}
+      <div class="paper-card reveal">
+        <span class="paper-category">{{ doc.sdg }}</span>
+        <h3>{{ doc.title }}</h3>
+        <div class="paper-meta">{{ doc.source }} | IBM SkillsBuild</div>
+        <p style="color:var(--text-secondary);font-size:0.85rem;line-height:1.7;margin:1rem 0;">{{ doc.content[:200] }}...</p>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:auto;">
+          <span style="background:var(--accent-blue-dim);color:var(--accent-blue);padding:0.2rem 0.6rem;border-radius:100px;font-size:0.7rem;">RAG Indexed</span>
+          <span style="background:var(--accent-green-dim);color:var(--accent-green);padding:0.2rem 0.6rem;border-radius:100px;font-size:0.7rem;">Verified</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Architecture Diagram -->
+    <div class="section-header reveal" style="margin-top:4rem;">
+      <div class="section-tag">🏗️ Architecture</div>
+      <h2>AI <span class="gradient-text">Workflow</span></h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div style="max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;" class="reveal">
+      <div style="display:flex;flex-direction:column;gap:1rem;align-items:center;">
+        <!-- Step 1 -->
+        <div style="width:100%;background:linear-gradient(135deg, rgba(0,98,255,0.1), rgba(0,168,255,0.1));border:1px solid rgba(0,98,255,0.2);border-radius:var(--radius-sm);padding:1.25rem;display:flex;align-items:center;gap:1rem;">
+          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg, #0062ff, #00a8ff);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">1</div>
+          <div>
+            <div style="font-weight:600;">User Query Input</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);">Natural language question via text or voice</div>
+          </div>
+        </div>
+        <div style="font-size:1.5rem;color:var(--accent-blue);">↓</div>
+
+        <!-- Step 2 -->
+        <div style="width:100%;background:linear-gradient(135deg, rgba(0,208,132,0.1), rgba(0,168,255,0.1));border:1px solid rgba(0,208,132,0.2);border-radius:var(--radius-sm);padding:1.25rem;display:flex;align-items:center;gap:1rem;">
+          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg, #00d084, #00a8ff);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">2</div>
+          <div>
+            <div style="font-weight:600;">IBM Granite NLP Processing</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);">Domain detection, entity extraction, intent classification</div>
+          </div>
+        </div>
+        <div style="font-size:1.5rem;color:var(--accent-green);">↓</div>
+
+        <!-- Step 3 -->
+        <div style="width:100%;background:linear-gradient(135deg, rgba(168,85,247,0.1), rgba(0,168,255,0.1));border:1px solid rgba(168,85,247,0.2);border-radius:var(--radius-sm);padding:1.25rem;display:flex;align-items:center;gap:1rem;">
+          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg, #a855f7, #00a8ff);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">3</div>
+          <div>
+            <div style="font-weight:600;">RAG Knowledge Retrieval</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);">Query IBM SkillsBuild knowledge base for verified data</div>
+          </div>
+        </div>
+        <div style="font-size:1.5rem;color:var(--accent-purple);">↓</div>
+
+        <!-- Step 4 -->
+        <div style="width:100%;background:linear-gradient(135deg, rgba(249,115,22,0.1), rgba(0,208,132,0.1));border:1px solid rgba(249,115,22,0.2);border-radius:var(--radius-sm);padding:1.25rem;display:flex;align-items:center;gap:1rem;">
+          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg, #f97316, #00d084);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">4</div>
+          <div>
+            <div style="font-weight:600;">Contextual Response Generation</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);">Combine domain tips + RAG data + CO2/money calculations</div>
+          </div>
+        </div>
+        <div style="font-size:1.5rem;color:var(--accent-orange);">↓</div>
+
+        <!-- Step 5 -->
+        <div style="width:100%;background:linear-gradient(135deg, rgba(0,208,132,0.15), rgba(0,168,255,0.15));border:1px solid rgba(0,208,132,0.3);border-radius:var(--radius-sm);padding:1.25rem;display:flex;align-items:center;gap:1rem;">
+          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg, #00d084, #00a8ff);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">5</div>
+          <div>
+            <div style="font-weight:600;">Responsible AI Validation</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);">Fairness check, source citation, privacy verification</div>
+          </div>
+        </div>
+        <div style="font-size:1.5rem;color:var(--accent-green);">↓</div>
+
+        <!-- Step 6 -->
+        <div style="width:100%;background:linear-gradient(135deg, rgba(0,98,255,0.15), rgba(0,208,132,0.15));border:2px solid rgba(0,98,255,0.3);border-radius:var(--radius-sm);padding:1.25rem;display:flex;align-items:center;gap:1rem;">
+          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg, #0062ff, #00d084);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">6</div>
+          <div>
+            <div style="font-weight:600;">Personalized Output</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);">Structured response with tips, impact metrics, and follow-up</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SDG Alignment -->
+    <div class="section-header reveal" style="margin-top:4rem;">
+      <div class="section-tag">🎯 SDG Alignment</div>
+      <h2>UN Sustainable Development <span class="gradient-text">Goals</span></h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div style="max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(3, 1fr);gap:1.5rem;">
+      <div class="feature-card reveal" style="text-align:center;">
+        <div style="font-size:3rem;margin-bottom:1rem;">🌱</div>
+        <h3>SDG 13</h3>
+        <p style="color:var(--text-secondary);font-size:0.85rem;">Climate Action — Carbon footprint reduction, renewable energy awareness</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-1" style="text-align:center;">
+        <div style="font-size:3rem;margin-bottom:1rem;">♻️</div>
+        <h3>SDG 12</h3>
+        <p style="color:var(--text-secondary);font-size:0.85rem;">Responsible Consumption — Waste segregation, sustainable shopping</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-2" style="text-align:center;">
+        <div style="font-size:3rem;margin-bottom:1rem;">⚡</div>
+        <h3>SDG 7</h3>
+        <p style="color:var(--text-secondary);font-size:0.85rem;">Affordable Clean Energy — Solar adoption, energy efficiency tips</p>
+      </div>
+      <div class="feature-card reveal" style="text-align:center;">
+        <div style="font-size:3rem;margin-bottom:1rem;">🏙️</div>
+        <h3>SDG 11</h3>
+        <p style="color:var(--text-secondary);font-size:0.85rem;">Sustainable Cities — Public transport, air quality, urban greening</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-1" style="text-align:center;">
+        <div style="font-size:3rem;margin-bottom:1rem;">💧</div>
+        <h3>SDG 6</h3>
+        <p style="color:var(--text-secondary);font-size:0.85rem;">Clean Water — Water conservation, rainwater harvesting</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-2" style="text-align:center;">
+        <div style="font-size:3rem;margin-bottom:1rem;">🌾</div>
+        <h3>SDG 15</h3>
+        <p style="color:var(--text-secondary);font-size:0.85rem;">Life on Land — Organic farming, tree planting, biodiversity</p>
+      </div>
+    </div>
+
+    <!-- Internship Badge -->
+    <div class="cta-section" style="margin-top:4rem;">
+      <div class="cta-content reveal">
+        <div style="display:inline-flex;align-items:center;gap:0.75rem;background:linear-gradient(135deg, rgba(0,98,255,0.15), rgba(0,208,132,0.15));border:1px solid rgba(0,98,255,0.2);padding:1rem 2rem;border-radius:var(--radius);margin-bottom:1.5rem;">
+          <span style="font-size:1.5rem;">🔷</span>
+          <div style="text-align:left;">
+            <div style="font-weight:700;font-size:0.9rem;">1M1B - IBM SkillsBuild</div>
+            <div style="font-size:0.75rem;color:var(--text-muted);">AI for Sustainability Virtual Internship</div>
+          </div>
+        </div>
+        <h2>Built for <span class="gradient-text">Impact</span></h2>
+        <p>This project was developed as part of the 1M1B - IBM SkillsBuild AI for Sustainability Virtual Internship in collaboration with AICTE. It demonstrates responsible AI application for climate action and sustainable development.</p>
+      </div>
+    </div>
+  </div>
+
+  {% include '_footer.html' %}
+  <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research — CarbonIQ</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="bg-mesh"></div>
+  {% include '_nav.html' %}
+
+  <div class="dashboard-page">
+    <div class="section-header reveal">
+      <div class="section-tag">📚 Research Library</div>
+      <h2>Peer-Reviewed <span class="gradient-text">Climate Science</span></h2>
+      <p>Access verified research papers from the world's leading journals and organizations. All links are official and regularly updated.</p>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="research-grid">
+      {% for paper in papers %}
+      <div class="paper-card reveal">
+        <span class="paper-category">{{ paper.category }}</span>
+        <h3>{{ paper.title }}</h3>
+        <div class="paper-meta">{{ paper.author }} • {{ paper.journal }} • {{ paper.year }}</div>
+        <a href="{{ paper.link }}" target="_blank" class="paper-link">Read Paper →</a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  {% include '_footer.html' %}
+  <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+</body>
+</html>

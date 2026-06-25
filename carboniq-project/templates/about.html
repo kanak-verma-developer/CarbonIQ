@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — CarbonIQ</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="bg-mesh"></div>
+  {% include '_nav.html' %}
+
+  <div class="about-hero reveal">
+    <div class="section-tag">🌍 Our Story</div>
+    <h1>Building a <span class="gradient-text">Sustainable India</span></h1>
+    <p>CarbonIQ is an AI-powered sustainability platform designed specifically for the Indian context. We combine cutting-edge artificial intelligence with deep domain expertise to help individuals, families, and organizations reduce their carbon footprint while saving money.</p>
+  </div>
+
+  <section class="section" id="mission">
+    <div class="section-header reveal">
+      <div class="section-tag">🎯 Mission</div>
+      <h2>Why We <span class="gradient-text">Exist</span></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="mission-grid">
+      <div class="mission-card reveal">
+        <div class="mission-icon">🌱</div>
+        <h3>Empower Individuals</h3>
+        <p>We believe every person has the power to make a difference. Our AI coach provides personalized, actionable advice that fits your lifestyle and budget.</p>
+      </div>
+      <div class="mission-card reveal reveal-delay-1">
+        <div class="mission-icon" style="background:var(--gradient-2);">📊</div>
+        <h3>Data-Driven Impact</h3>
+        <p>Every recommendation is backed by real data — CO2 calculations, money savings, and environmental impact metrics that you can track and verify.</p>
+      </div>
+      <div class="mission-card reveal reveal-delay-2">
+        <div class="mission-icon" style="background:var(--gradient-3);">🤝</div>
+        <h3>Community First</h3>
+        <p>Sustainability is a team sport. Our leaderboard, badges, and community features create positive social pressure that motivates lasting change.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--bg-secondary);" id="methodology">
+    <div class="section-header reveal">
+      <div class="section-tag">🔬 Methodology</div>
+      <h2>How Our <span class="gradient-text">AI Works</span></h2>
+      <div class="section-line"></div>
+    </div>
+    <div style="max-width:900px;margin:0 auto;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;">
+        <div class="feature-card reveal">
+          <div class="feature-icon" style="background:rgba(0,208,132,0.1);">1️⃣</div>
+          <h3>Domain Detection</h3>
+          <p>Our NLP engine analyzes your query across 12 sustainability domains — from transport and energy to agriculture and digital footprint — to understand exactly what you need.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-1">
+          <div class="feature-icon" style="background:rgba(0,168,255,0.1);">2️⃣</div>
+          <h3>Contextual Response</h3>
+          <p>Every response is tailored for India — referencing PM Surya Ghar, metro networks, state policies, seasonal cycles, and local infrastructure.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon" style="background:rgba(249,115,22,0.1);">3️⃣</div>
+          <h3>Impact Calculation</h3>
+          <p>Real-time CO2 and money savings calculations based on verified emission factors, Indian electricity rates, fuel prices, and regional data.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-1">
+          <div class="feature-icon" style="background:rgba(168,85,247,0.1);">4️⃣</div>
+          <h3>Continuous Learning</h3>
+          <p>The AI improves with every interaction, learning from user feedback and updating its knowledge base with the latest research and policy changes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="cta-content reveal">
+      <h2>Join the <span class="gradient-text">Movement</span></h2>
+      <p>Be part of India's green revolution. Start your sustainability journey today with personalized AI coaching.</p>
+      <div class="hero-buttons" style="justify-content:center;">
+        <a href="/coach" class="btn btn-primary">🚀 Start Your Journey</a>
+        <a href="/register" class="btn btn-outline">✨ Create Free Account</a>
+      </div>
+    </div>
+  </section>
+
+  {% include '_footer.html' %}
+  <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+</body>
+</html>

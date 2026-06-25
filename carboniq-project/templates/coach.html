@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Coach — CarbonIQ</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="bg-mesh"></div>
+  {% include '_nav.html' %}
+
+  <div class="coach-page">
+    <!-- CHAT PANEL -->
+    <div class="chat-panel">
+      <div class="chat-header">
+        <div class="chat-avatar">🤖</div>
+        <div class="chat-header-info">
+          <h3>CarbonIQ AI Coach</h3>
+          <p>● Online — Ready to help</p>
+        </div>
+      </div>
+
+      <div class="chat-messages" id="chat-messages">
+        <!-- Messages will be loaded by JS -->
+      </div>
+
+      <div class="chat-input-area">
+        <div class="chat-input-wrapper">
+          <input type="text" id="chat-input" placeholder="Ask about sustainability..." autocomplete="off">
+          <button class="mic-btn" id="mic-btn" onclick="toggleVoice()" title="Voice Input">🎙️</button>
+          <button class="send-btn" onclick="sendMessage()" title="Send">➤</button>
+        </div>
+        <div class="quick-topics">
+          <span class="quick-topic" onclick="quickAsk('How to save electricity at home?')">⚡ Save Electricity</span>
+          <span class="quick-topic" onclick="quickAsk('Best transport options in India?')">🚗 Transport Tips</span>
+          <span class="quick-topic" onclick="quickAsk('How to start composting?')">♻️ Composting</span>
+          <span class="quick-topic" onclick="quickAsk('Water saving techniques?')">💧 Save Water</span>
+          <span class="quick-topic" onclick="quickAsk('Sustainable food choices?')">🍽️ Food</span>
+          <span class="quick-topic" onclick="quickAsk('Green shopping tips?')">🛒 Shopping</span>
+          <span class="quick-topic" onclick="quickAsk('Office sustainability?')">🏢 Office</span>
+          <span class="quick-topic" onclick="quickAsk('Digital carbon footprint?')">📱 Digital</span>
+          <span class="quick-topic" onclick="quickAsk('Solar panel benefits?')">☀️ Solar</span>
+          <span class="quick-topic" onclick="quickAsk('EV vs petrol vehicle?')">⚡ EV Guide</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIDE PANEL -->
+    <div class="side-panel">
+      <!-- Live Stats -->
+      <div class="panel-card">
+        <h4>📊 Session Impact</h4>
+        <div class="live-stat">
+          <span class="live-stat-label">CO₂ Saved</span>
+          <span class="live-stat-value green" id="session-co2">0.0 kg</span>
+        </div>
+        <div class="live-stat">
+          <span class="live-stat-label">Money Saved</span>
+          <span class="live-stat-value blue" id="session-money">₹0</span>
+        </div>
+        <div class="live-stat">
+          <span class="live-stat-label">Chats</span>
+          <span class="live-stat-value orange" id="session-chats">0</span>
+        </div>
+      </div>
+
+      <!-- 3D Visualizer -->
+      <div class="panel-card">
+        <h4>🌐 Live Network</h4>
+        <canvas id="viz-canvas"></canvas>
+      </div>
+
+      <!-- Rotating Fact -->
+      <div class="panel-card">
+        <h4>💡 Did You Know?</h4>
+        <div class="fact-box" id="rotating-fact">
+          India is the world's 3rd largest CO2 emitter, but per capita is just 1.9 tonnes (US: 14.4)
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="panel-card">
+        <h4>⚡ Quick Actions</h4>
+        <div style="display:flex;flex-direction:column;gap:0.5rem;">
+          <button class="ai-suggestion-btn" style="width:100%;text-align:left;" onclick="quickAsk('Calculate my carbon footprint')">📊 Calculate Footprint</button>
+          <button class="ai-suggestion-btn" style="width:100%;text-align:left;" onclick="quickAsk('PM Surya Ghar scheme details')">☀️ Solar Subsidy Info</button>
+          <button class="ai-suggestion-btn" style="width:100%;text-align:left;" onclick="quickAsk('Metro vs car cost comparison')">🚇 Metro Savings</button>
+          <button class="ai-suggestion-btn" style="width:100%;text-align:left;" onclick="quickAsk('How to reduce AC bill')">❄️ AC Bill Tips</button>
+          <button class="ai-suggestion-btn" style="width:100%;text-align:left;" onclick="quickAsk('Composting guide for beginners')">🍂 Start Composting</button>
+          <button class="ai-suggestion-btn" style="width:100%;text-align:left;" onclick="quickAsk('Best EV two wheelers India')">🏍️ EV Buying Guide</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+</body>
+</html>

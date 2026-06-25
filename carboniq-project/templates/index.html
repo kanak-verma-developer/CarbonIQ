@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarbonIQ — AI-Powered Sustainability Platform</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="bg-mesh"></div>
+  {% include '_nav.html' %}
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge reveal">
+          <span>●</span> AI-Powered Sustainability Platform
+        </div>
+        <h1 class="reveal reveal-delay-1">
+          Reduce Your Carbon<br>Footprint <span class="gradient-text">with Intelligence</span>
+        </h1>
+        <p class="reveal reveal-delay-2">
+          Get personalized AI coaching, track your environmental impact, and join a community of 8,500+ Indians making sustainable choices every day.
+        </p>
+        <div class="hero-buttons reveal reveal-delay-3">
+          <a href="/coach" class="btn btn-primary">🤖 Talk to AI Coach</a>
+          <a href="/dashboard" class="btn btn-outline">📊 View Dashboard</a>
+        </div>
+        <div class="hero-stats reveal reveal-delay-3">
+          <div class="stat-card">
+            <div class="stat-icon" style="background:rgba(0,208,132,0.15);">🌳</div>
+            <div class="stat-value" data-counter="12500" data-suffix="+">0</div>
+            <div class="stat-label">Trees Equivalent Saved</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background:rgba(0,168,255,0.15);">👥</div>
+            <div class="stat-value" data-counter="8500" data-suffix="+">0</div>
+            <div class="stat-label">Active Users</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background:rgba(249,115,22,0.15);">💰</div>
+            <div class="stat-value" data-counter="2.5" data-suffix="Cr+">0</div>
+            <div class="stat-label">Money Saved (INR)</div>
+          </div>
+        </div>
+      </div>
+      <div class="globe-container reveal">
+        <canvas id="earth-viz"></canvas>
+        <!-- Floating labels overlay -->
+        <div class="viz-overlay">
+          <div class="viz-stat">
+            <div class="viz-stat-value">12</div>
+            <div class="viz-stat-label">Domains</div>
+          </div>
+          <div class="viz-stat">
+            <div class="viz-stat-value">8.5K+</div>
+            <div class="viz-stat-label">Users</div>
+          </div>
+          <div class="viz-stat">
+            <div class="viz-stat-value">450K</div>
+            <div class="viz-stat-label">kg CO₂</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section">
+    <div class="section-header reveal">
+      <div class="section-tag">✨ Features</div>
+      <h2>Everything You Need to Go <span class="gradient-text">Green</span></h2>
+      <p>Powerful tools designed specifically for the Indian context — from metro savings to solar subsidies.</p>
+      <div class="section-line"></div>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon">🤖</div>
+        <h3>AI Sustainability Coach</h3>
+        <p>Chat with our intelligent AI that understands Indian lifestyles. Get personalized tips on energy, transport, food, waste, and water with real-time CO2 and money savings calculations.</p>
+        <a href="/coach" class="feature-link">Start Chatting →</a>
+      </div>
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon" style="background:rgba(0,168,255,0.1);border-color:rgba(0,168,255,0.2);">📊</div>
+        <h3>Impact Dashboard</h3>
+        <p>Track your personal carbon footprint reduction, money saved, streak days, and earned badges. Visualize your journey toward a sustainable lifestyle with beautiful charts.</p>
+        <a href="/dashboard" class="feature-link">View Dashboard →</a>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon" style="background:rgba(249,115,22,0.1);border-color:rgba(249,115,22,0.2);">📚</div>
+        <h3>Research Library</h3>
+        <p>Access 12+ peer-reviewed papers from Nature, IPCC, IEA, and IRENA. Stay informed with the latest climate science, energy policy, and sustainability research.</p>
+        <a href="/research" class="feature-link">Explore Papers →</a>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon" style="background:rgba(236,72,153,0.1);border-color:rgba(236,72,153,0.2);">🏆</div>
+        <h3>Community Leaderboard</h3>
+        <p>Compete with friends and fellow eco-warriors. Earn badges like Solar Champion, Zero Waste, and Metro Master. Track your rank and inspire others.</p>
+        <a href="/leaderboard" class="feature-link">See Rankings →</a>
+      </div>
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon" style="background:rgba(0,208,132,0.1);border-color:rgba(0,208,132,0.2);">🎙️</div>
+        <h3>Voice Interaction</h3>
+        <p>Speak to the AI coach in Hindi or English. Use voice commands to ask questions, get tips read aloud, and interact hands-free while cooking or commuting.</p>
+        <a href="/coach" class="feature-link">Try Voice →</a>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon" style="background:rgba(168,85,247,0.1);border-color:rgba(168,85,247,0.2);">🌍</div>
+        <h3>India-Focused Data</h3>
+        <p>All recommendations are tailored for India — PM Surya Ghar subsidies, metro networks, CNG infrastructure, seasonal food cycles, and state-specific policies.</p>
+        <a href="/about" class="feature-link">Learn More →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" style="background:var(--bg-secondary);">
+    <div class="section-header reveal">
+      <div class="section-tag">🚀 How It Works</div>
+      <h2>Your Journey to <span class="gradient-text">Sustainability</span></h2>
+      <p>Four simple steps to transform your lifestyle and reduce your carbon footprint.</p>
+      <div class="section-line"></div>
+    </div>
+    <div class="steps-container">
+      <div class="step-card reveal">
+        <div class="step-number">1</div>
+        <h3>Chat with AI</h3>
+        <p>Ask anything about sustainability. Our AI understands 12 domains from transport to agriculture with India-specific context.</p>
+      </div>
+      <div class="step-card reveal reveal-delay-1">
+        <div class="step-number">2</div>
+        <h3>Get Personalized Tips</h3>
+        <p>Receive actionable advice with real-time CO2 and money savings calculations tailored to your lifestyle.</p>
+      </div>
+      <div class="step-card reveal reveal-delay-2">
+        <div class="step-number">3</div>
+        <h3>Track Your Impact</h3>
+        <p>Monitor your progress on the dashboard. See trees saved, money earned, and streak days maintained.</p>
+      </div>
+      <div class="step-card reveal reveal-delay-3">
+        <div class="step-number">4</div>
+        <h3>Earn & Compete</h3>
+        <p>Collect badges, climb the leaderboard, and inspire your community to join the green revolution.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT BAR -->
+  <section class="section impact-section">
+    <div class="section-header reveal">
+      <div class="section-tag">📈 Live Impact</div>
+      <h2>Real Numbers, <span class="gradient-text">Real Change</span></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="impact-stats-row">
+      <div class="impact-stat reveal">
+        <div class="impact-value" data-counter="450" data-suffix="K+">0</div>
+        <div class="impact-label">kg CO2 Reduced</div>
+      </div>
+      <div class="impact-stat reveal reveal-delay-1">
+        <div class="impact-value" data-counter="2.5" data-suffix="Cr+">0</div>
+        <div class="impact-label">Rupees Saved</div>
+      </div>
+      <div class="impact-stat reveal reveal-delay-2">
+        <div class="impact-value" data-counter="8500" data-suffix="+">0</div>
+        <div class="impact-label">Active Users</div>
+      </div>
+      <div class="impact-stat reveal reveal-delay-3">
+        <div class="impact-value" data-counter="12" data-suffix="+">0</div>
+        <div class="impact-label">Domains Covered</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section">
+    <div class="section-header reveal">
+      <div class="section-tag">💬 Testimonials</div>
+      <h2>Loved by <span class="gradient-text">8,500+ Users</span></h2>
+      <p>Real stories from real Indians who transformed their lives with CarbonIQ.</p>
+      <div class="section-line"></div>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"CarbonIQ helped me reduce my electricity bill by 40%! The AI suggestions for AC usage were incredibly specific and actionable. Saved over Rs.800 per month."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">RK</div>
+          <div class="testimonial-author-info">
+            <h4>Rajesh Kumar</h4>
+            <span>Delhi, Homeowner</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"I never realized how much my commute was costing the planet. Switched to metro + cycling combo and saved 2.3 kg CO2 daily. The voice feature is a game-changer!"</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">SP</div>
+          <div class="testimonial-author-info">
+            <h4>Shweta Patel</h4>
+            <span>Mumbai, IT Professional</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"The research papers section is gold. I reference IPCC reports directly when discussing climate action with my team. CarbonIQ makes sustainability data accessible."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">AM</div>
+          <div class="testimonial-author-info">
+            <h4>Amit Mishra</h4>
+            <span>Bangalore, Sustainability Lead</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Started composting after chatting with the AI coach. My garden has never looked better and I have reduced wet waste by 80%. Highly recommend for every household!"</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">PJ</div>
+          <div class="testimonial-author-info">
+            <h4>Priya Joshi</h4>
+            <span>Pune, Homemaker</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"As a student, every rupee counts. CarbonIQ helped me find budget-friendly ways to be eco-friendly. LED bulbs, public transport, and smart shopping — all within my budget!"</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">VS</div>
+          <div class="testimonial-author-info">
+            <h4>Vikram Singh</h4>
+            <span>Jaipur, College Student</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"The leaderboard keeps me motivated. I am on a 45-day streak and have earned 6 badges! Competing with friends makes sustainability fun, not a chore."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">NR</div>
+          <div class="testimonial-author-info">
+            <h4>Neha Reddy</h4>
+            <span>Hyderabad, Marketing Manager</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-content reveal">
+      <h2>Ready to Make a <span class="gradient-text">Difference?</span></h2>
+      <p>Join 8,500+ Indians who are already reducing their carbon footprint and saving money with AI-powered sustainability coaching.</p>
+      <div class="hero-buttons" style="justify-content:center;">
+        <a href="/coach" class="btn btn-primary" style="padding:0.875rem 2rem;font-size:1rem;">🚀 Start Your Journey</a>
+        <a href="/register" class="btn btn-outline" style="padding:0.875rem 2rem;font-size:1rem;">✨ Create Free Account</a>
+      </div>
+    </div>
+  </section>
+
+  {% include '_footer.html' %}
+  <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+</body>
+</html>
